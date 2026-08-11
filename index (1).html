@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fareast Certificate Verification</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;font-family:Arial,Helvetica,sans-serif;color:#222}
+.header{height:250px;background:linear-gradient(110deg,#334f6d,#91a4b8,#294663);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.header h1{margin:0 0 12px;font-size:32px;font-weight:800}
+.header p{margin:0;font-size:25px}
+.card{max-width:670px;margin:95px auto 35px;background:white;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.18);overflow:hidden}
+.title{background:#294866;color:white;font-size:26px;font-weight:bold;padding:24px 31px}
+.body{padding:38px 32px}
+label{display:block;font-size:26px;font-weight:bold;margin-bottom:22px}
+input{width:100%;height:74px;border:2px solid #ddd;border-radius:11px;padding:0 25px;font-size:21px}
+button{display:block;margin:32px auto 0;border:0;border-radius:9px;background:#294866;color:white;padding:16px 34px;font-size:21px;cursor:pointer}
+.result{display:none;margin-top:28px;border:1px solid #d8e1e8;border-radius:9px;overflow:hidden}
+.result-head{background:#294866;color:white;padding:17px 22px;font-size:22px;font-weight:bold}
+.row{display:grid;grid-template-columns:42% 58%;border-bottom:1px solid #ddd}
+.row:last-child{border-bottom:0}
+.cell{padding:15px 18px;font-size:18px}
+.cell:first-child{font-weight:bold;background:#f6f8fa}
+.note{text-align:center;font-size:12px;color:#667085;margin:0 auto 30px}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Fareast Certificate Verification</h1>
+  <p>Online Certificate Verification</p>
+</div>
+
+<div class="card">
+  <div class="title">Student Input Form</div>
+  <div class="body">
+    <label for="id">ID Number</label>
+    <input id="id" type="text" placeholder="Enter your ID Number">
+    <button onclick="verify()">Search Result</button>
+
+    <div id="result" class="result">
+      <div class="result-head">Certificate Information</div>
+      <div class="row"><div class="cell">Registration No</div><div class="cell">19201005</div></div>
+      <div class="row"><div class="cell">Name of Student</div><div class="cell">Saddam Hossain</div></div>
+      <div class="row"><div class="cell">Program</div><div class="cell">Bachelor of Business Administration</div></div>
+      <div class="row"><div class="cell">Major</div><div class="cell">Management</div></div>
+      <div class="row"><div class="cell">Passing Year</div><div class="cell">2021</div></div>
+      <div class="row"><div class="cell">CGPA</div><div class="cell">2.75</div></div>
+    </div>
+
+    <div id="error" style="display:none;color:#a52828;font-weight:bold;margin-top:25px">No Record Found</div>
+  </div>
+</div>
+
+<p class="note">For authorized certificate records only.</p>
+
+<script>
+function verify(){
+  const id=document.getElementById("id").value.trim();
+  document.getElementById("result").style.display=id==="19201005"?"block":"none";
+  document.getElementById("error").style.display=(id&&id!=="19201005")?"block":"none";
+}
+</script>
+</body>
+</html>
